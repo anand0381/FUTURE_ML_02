@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="card shadow-sm rounded-4">
+            <div class="card-body">
+                <h2 class="card-title">Prediction Form</h2>
+                <p class="text-muted">Enter values for the training features to generate a prediction.</p>
+                <form method="post">
+                    {% for feature in metadata.get('feature_columns', []) %}
+                    <div class="mb-3">
+                        <label class="form-label">{{ feature }}</label>
+                        {% if feature_types.get(feature) == 'categorical' %}
+                        <input class="form-control" type="text" name="{{ feature }}" required>
+                        {% else %}
+                        <input class="form-control" type="number" step="any" name="{{ feature }}" required>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                    <button class="btn btn-primary" type="submit">Predict</button>
+                </form>
+                {% if result %}
+                <div class="alert alert-info mt-4">
+                    <strong>Prediction:</strong> {{ result.prediction }}
+                    {% if result.probability is not none %}
+                    <br><strong>Probability:</strong> {{ '%.4f'|format(result.probability) }}
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

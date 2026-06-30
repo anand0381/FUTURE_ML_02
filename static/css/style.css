@@ -1,0 +1,22 @@
+body {
+    background: linear-gradient(135deg, #f8fbff 0%, #eef4ff 100%);
+    min-height: 100vh;
+}
+
+.hero-card {
+    background: white;
+    border: 1px solid #e5ecf9;
+}
+
+.card {
+    border: none;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.table th {
+    background: #f7f9fc;
+}
+
+img {
+    border-radius: 10px;
+}

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow-sm rounded-4">
+    <div class="card-body">
+        <h2 class="card-title">Generated Charts</h2>
+        {% if chart_files %}
+        <div class="row g-4">
+            {% for chart in chart_files %}
+            <div class="col-lg-6">
+                <div class="border rounded p-2">
+                    <img src="{{ url_for('serve_output', filename=chart) }}" alt="Chart" class="img-fluid w-100">
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="alert alert-warning">No charts have been generated yet.</div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

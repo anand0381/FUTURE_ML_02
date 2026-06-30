@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-4 align-items-center">
+    <div class="col-lg-7">
+        <div class="hero-card p-4 rounded-4 shadow-sm">
+            <h1 class="display-6 fw-bold mb-3">Machine Learning Task 2</h1>
+            <p class="lead text-muted">A polished, beginner-friendly ML application for training, comparing, and
+                predicting with multiple classification models.</p>
+            <div class="d-flex gap-2 flex-wrap">
+                <a class="btn btn-primary" href="{{ url_for('results') }}">View Results</a>
+                <a class="btn btn-outline-secondary" href="{{ url_for('predict_route') }}">Make Prediction</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card shadow-sm rounded-4">
+            <div class="card-body">
+                <h3 class="card-title">Upload a Dataset</h3>
+                <form action="{{ url_for('train_route') }}" method="post" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label class="form-label">Choose CSV or Excel file</label>
+                        <input class="form-control" type="file" name="dataset" accept=".csv,.xlsx,.xls">
+                    </div>
+                    <button class="btn btn-success w-100" type="submit">Train Model</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4 g-4">
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5>Preprocessing</h5>
+                <p class="text-muted">Handles missing values, removes duplicates, encodes categories, scales numeric
+                    data, and cleans outliers.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5>Model Comparison</h5>
+                <p class="text-muted">Trains Logistic Regression, Decision Tree, Random Forest, SVM, KNN, and XGBoost
+                    side by side.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5>Prediction</h5>
+                <p class="text-muted">Use the trained model to predict outcomes for new user input through the web form.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

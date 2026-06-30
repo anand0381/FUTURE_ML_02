@@ -1,0 +1,31 @@
+{
+  "target_name": "loan_status",
+  "feature_columns": [
+    "age",
+    "income",
+    "credit_score",
+    "marital_status"
+  ],
+  "numeric_columns": [
+    "age",
+    "income",
+    "credit_score"
+  ],
+  "categorical_columns": [
+    "marital_status"
+  ],
+  "target_mapping": {
+    "approved": 0,
+    "rejected": 1
+  },
+  "chart_paths": [
+    "correlation_matrix.png",
+    "feature_distributions.png",
+    "target_distribution.png",
+    "missing_values.png"
+  ],
+  "model_comparison_path": "model_comparison.csv",
+  "best_model_name": "support_vector_machine",
+  "best_model_path": "best_model.joblib",
+  "dataset_name": "sample_dataset.csv"
+}

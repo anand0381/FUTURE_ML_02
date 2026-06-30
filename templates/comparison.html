@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow-sm rounded-4">
+    <div class="card-body">
+        <h2 class="card-title">Model Comparison</h2>
+        {% if comparison %}
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Model</th>
+                    <th>Accuracy</th>
+                    <th>Precision</th>
+                    <th>Recall</th>
+                    <th>F1</th>
+                    <th>ROC AUC</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in comparison %}
+                <tr>
+                    <td>{{ row.model_name }}</td>
+                    <td>{{ row.accuracy }}</td>
+                    <td>{{ row.precision }}</td>
+                    <td>{{ row.recall }}</td>
+                    <td>{{ row.f1_score }}</td>
+                    <td>{{ row.roc_auc if row.roc_auc is not none else 'N/A' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="alert alert-warning">No comparison data has been generated yet.</div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
